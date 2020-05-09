@@ -34,7 +34,7 @@ ReadVivadoFPGADebugger_Reset
 
 This is also completely supported by a GUI, located under **File->Debug Vivado Device Description**.
 
-
+[[images/DVDD/1.png]]
 ![](RackMultipart20200509-4-f73i0e_html_264c0d5f5f6335aa.png)
 
 # GUI
