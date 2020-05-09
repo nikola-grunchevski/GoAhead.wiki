@@ -1,42 +1,48 @@
-- [1. About](#1-about)
-- [2. Features](#2-features)
-- [3. GUI](#3-gui)
-  * [3.1. General](#31-general)
-  * [3.2. Wires](#32-wires)
-- [4. Examples](#4-examples)
-  * [4.1. Basic usage](#41-basic-usage)
-  * [4.2. GUI to GOA](#42-gui-to-goa)
-  * [4.3. Output formats](#43-output-formats)
-  * [4.4. Single tile](#44-single-tile)
-  * [4.5. Using the debugger to aid the addition of architecture](#45-using-the-debugger-to-aid-the-addition-of-architecture)
+>Latest Revision: 20-05-08
 
-# 1. About
+- [About](#about)
+- [Features](#features)
+- [GUI](#gui)
+  * [General](#general)
+  * [Wires](#wires)
+- [Examples](#examples)
+  * [Basic usage](#basic-usage)
+  * [GUI to GOA](#gui-to-goa)
+  * [Output formats](#output-formats)
+  * [Single tile](#single-tile)
+  * [Using the debugger to aid the addition of architecture](#using-the-debugger-to-aid-the-addition-of-architecture)
+
+# About
 
 This document demonstrates how the command **ReadVivadoFPGA** may be ran in debug mode.
 
 A Vivado Device Description file contains a large amount of data, not all of which is parsed into GoAhead by default. This allows for the binFPGA files to be small in size and quick to read and GoAhead to be more responsive overall. However, it is possible to setup GoAhead to parse in more data into its model and this can, in fact be highly customized through many GOA commands (You can find a complete list of these in the document &#39;Architecture Extras - Complete Reference&#39;). It is still difficult though, to be certain if we missed something. That&#39;s where the topic of this document comes handy.
 
-# 2. Features
+# Features
 
 We can now parse a Vivado Device Description in &#39;Debug Mode&#39;. This is not a debugger in the traditional sense but perhaps simply a helper tool. The file is parsed as usual, but GoAhead will additionally output a debug text file that will contain the rejected data that was not added to the model. This may also be customized to include/ignore elements.
 
 The functionality is presented through a set of new GOA commands:
+```
+ReadVivadoFPGADebugger_Setup
+ReadVivadoFPGADebugger_AddWireInclude
+ReadVivadoFPGADebugger_AddWireIgnore
+ReadVivadoFPGADebugger_DeleteWireRegexes
+ReadVivadoFPGADebugger_Reset
+```
 
-- ReadVivadoFPGADebugger\_Setup
-- ReadVivadoFPGADebugger\_AddWireInclude
-- ReadVivadoFPGADebugger\_AddWireIgnore
-- ReadVivadoFPGADebugger\_DeleteWireRegexes
-- ReadVivadoFPGADebugger\_Reset
 
-This is also completely supported by a GUI, located under &quot;File-\&gt;Debug Vivado Device Description&quot;.
+This is also completely supported by a GUI, located under **File->Debug Vivado Device Description**.
+
 
 ![](RackMultipart20200509-4-f73i0e_html_264c0d5f5f6335aa.png)
 
-# 3. GUI
+# GUI
 
 The option [Debug Vivado Device Description] under [File] essentially executes [Open Vivado Device Description] with an extra step before. Next, we go through the elements of the interface.
 
-## 3.1. General
+## General
+>GUI
 
 ![](RackMultipart20200509-4-f73i0e_html_26e8dba379c52743.png)
 
@@ -56,7 +62,8 @@ _StartTile StartPort1-\&gt;EndTileA.EndPortA1 StartPort2-\&gt;EndTileB.EndPortB1
   - **ExcludePipsToBidirectionalWiresFromBlocking**
 Sets the equivalent parameter in the command. This is not required for the debugging and is recommended that it is left to its default disabled value as it may dramatically reduce the time required to run the command.
 
-## 3.2. Wires
+## Wires
+>GUI
 
 ![](RackMultipart20200509-4-f73i0e_html_15e545cbf187914e.png)
 
@@ -77,11 +84,12 @@ In summary, a wire will be debugged if and only if:
 
 The above image represents the default setting with which all wires are included and none ignored.
 
-# 4. Examples
+# Examples
 
 In this section we go through some example workflows.
 
-## 4.1. Basic usage
+## Basic usage
+>Examples
 
 We open GoAhead and the Debugger GUI window and in the General tab select an output path. We leave the other options to their default values and proceed to the Wires tab.
 
@@ -93,7 +101,8 @@ We expand the &#39;Ignores&#39; table and add the two entries, leave the other s
 
 ![](RackMultipart20200509-4-f73i0e_html_ff45d1966ca69dc6.png)
 
-## 4.2. GUI to GOA
+## GUI to GOA
+>Examples
 
 There are 2 buttons we can press to end this window:
 
@@ -115,7 +124,8 @@ This will execute the following command upon closing the window:
 
 All existing debugger settings will be deleted.
 
-## 4.3. Output formats
+## Output formats
+>Examples
 
 We will press Apply to the above settings and proceed to choose a device path.
 
@@ -145,7 +155,8 @@ Here, each line represents the wires of one tile, starting with the tile name wh
 
 _Note: This format assumes that the Vivado device description provides the wires sorted by their tiles._
 
-## 4.4. Single tile
+## Single tile
+>Examples
 
 We will now do a more targeted inquiry. Suppose we want to debug only a single specific tile.
 
@@ -159,7 +170,9 @@ The output file (Format=Complete) will look something like this:
 
 It contains 1136 lines which means exactly that many wires of this tile were not added into the GoAhead model.
 
-## 4.5. Using the debugger to aid the addition of architecture
+## Using the debugger to aid the addition of architecture
+>Examples
+
 
 We can use the debugger to help ourselves write the regular expressions required for the commands to add extra architecture into GoAhead. Suppose we want to add into the model the first 16 wires listed in the image above. The image makes it easy to see that a suitable expression capturing all of them would be something like &#39;.\*(CKEN|SRST|CLK)\d&#39;.
 
