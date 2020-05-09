@@ -2,7 +2,7 @@ Debugging a Vivado Device Description
 
 <div align="right">Latest Revision: 20-05-08</div>
 
-
+<div class="noautonum">__TOC__</div>
 
 =1. About=
 
